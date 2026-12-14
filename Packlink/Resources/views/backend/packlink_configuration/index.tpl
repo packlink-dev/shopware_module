@@ -29,8 +29,7 @@
     <script type="text/javascript" src="{link file="backend/_resources/packlink/js/PageControllerFactory.js"}"></script>
     <script type="text/javascript" src="{link file="backend/_resources/packlink/js/PickShippingServiceController.js"}"></script>
     <script type="text/javascript" src="{link file="backend/_resources/packlink/js/PricePolicyController.js"}"></script>
-    <script type="text/javascript" src="{link file="backend/_resources/packlink/js/RegisterController.js"}"></script>
-    <script type="text/javascript" src="{link file="backend/_resources/packlink/js/RegisterModalController.js"}"></script>
+    <script type="text/javascript" src="{link file="backend/_resources/js/RegisterModalController.js"}"></script>
     <script type="text/javascript" src="{link file="backend/_resources/packlink/js/ResponseService.js"}"></script>
     <script type="text/javascript" src="{link file="backend/_resources/packlink/js/ServiceCountriesModalController.js"}"></script>
     <script type="text/javascript" src="{link file="backend/_resources/packlink/js/ShippingServicesRenderer.js"}"></script>

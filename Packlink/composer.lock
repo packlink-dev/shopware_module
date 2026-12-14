@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e27699de60d0bc6a42432b777fadbfc6",
+    "content-hash": "a507d570a5503c0d1fd337c6d7144b6f",
     "packages": [
         {
             "name": "iio/libmergepdf",

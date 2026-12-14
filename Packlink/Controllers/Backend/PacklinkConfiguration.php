@@ -111,11 +111,11 @@ class Shopware_Controllers_Backend_PacklinkConfiguration extends Enlight_Control
     protected function getTemplates()
     {
         $baseDir = __DIR__ . '/../../Resources/views/backend/_resources/packlink/templates/';
-        // Shopware stays on integration core 3.7.6, so the module carries its own copy of the services
-        // table with the rebranded (black) delivery icons instead of the core's old ones.
-        $servicesTable = file_get_contents(
-            __DIR__ . '/../../Resources/views/backend/_resources/templates/shipping-services-table.html'
-        );
+        // Shopware stays on integration core 3.7.6, so the module carries its own copies of the templates
+        // that changed in later core versions: the services table with the rebranded (black) delivery icons,
+        // and the register modal with the notice that the account is created on Packlink PRO.
+        $moduleDir = __DIR__ . '/../../Resources/views/backend/_resources/templates/';
+        $servicesTable = file_get_contents($moduleDir . 'shipping-services-table.html');
 
         return [
             'pl-configuration-page' => [
@@ -162,10 +162,7 @@ class Shopware_Controllers_Backend_PacklinkConfiguration extends Enlight_Control
                 'pl-shipping-services-list' => file_get_contents($baseDir . 'shipping-services-list.html'),
             ],
             'pl-pricing-policy-modal' => file_get_contents($baseDir . 'pricing-policy-modal.html'),
-            'pl-register-page' => [
-                'pl-main-page-holder' => file_get_contents($baseDir . 'register.html'),
-            ],
-            'pl-register-modal' => file_get_contents($baseDir . 'register-modal.html'),
+            'pl-register-modal' => file_get_contents($moduleDir . 'register-modal.html'),
             'pl-system-info-modal' => file_get_contents($baseDir . 'system-info-modal.html'),
         ];
     }
@@ -180,15 +177,11 @@ class Shopware_Controllers_Backend_PacklinkConfiguration extends Enlight_Control
         return [
             'login' => [
                 'submit' => Url::getBackendUrl('PacklinkConfiguration', 'login'),
-                'listOfCountriesUrl' => Url::getBackendUrl('PacklinkRegistrationRegionsController', 'getRegions'),
+                'listOfCountriesUrl' => Url::getBackendUrl(
+                    'PacklinkRegistrationRegionsController',
+                    'getRegistrationLinks'
+                ),
                 'logoPath' => '',
-            ],
-            'register' => [
-                'getRegistrationData' => $shopUrl . Url::getBackendUrl(
-                        'PacklinkRegistrationController',
-                        'getRegisterData'
-                    ),
-                'submit' => Url::getBackendUrl('PacklinkRegistrationController', 'register'),
             ],
             'onboarding-state' => [
                 'getState' => Url::getBackendUrl('PacklinkOnboardingController', 'getCurrentState'),
@@ -271,9 +264,33 @@ class Shopware_Controllers_Backend_PacklinkConfiguration extends Enlight_Control
         $current_lang = $countryService->getAllLabels($locale);
 
         return [
-            'default' => $default['en'],
-            'current' => $current_lang[$locale],
+            'default' => $this->addModuleLabels($default['en'], 'en'),
+            'current' => $this->addModuleLabels($current_lang[$locale], $locale),
         ];
+    }
+
+    /**
+     * Adds the labels that integration core 3.7.6 does not have. Shopware stays on that core version,
+     * so the module carries the labels it needs from later core versions.
+     *
+     * @param array $labels
+     * @param string $locale
+     *
+     * @return array
+     */
+    protected function addModuleLabels(array $labels, $locale)
+    {
+        $redirectToPacklink = [
+            'en' => 'You will be redirected to Packlink PRO to create your account.',
+            'de' => 'Sie werden zu Packlink PRO weitergeleitet, um Ihr Konto zu erstellen.',
+            'es' => 'Te redirigiremos a Packlink PRO para que crees tu cuenta.',
+            'fr' => 'Vous allez être redirigé vers Packlink PRO pour créer votre compte.',
+            'it' => 'Verrai reindirizzato a Packlink PRO per creare il tuo account.',
+        ];
+
+        $labels['register']['redirectToPacklink'] = $redirectToPacklink[$locale];
+
+        return $labels;
     }
 
     /**
