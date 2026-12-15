@@ -2,7 +2,7 @@
 
 use Packlink\BusinessLogic\Configuration;
 use Packlink\BusinessLogic\Controllers\RegistrationRegionsController;
-use Packlink\Utilities\Response;
+use Packlink\Services\BusinessLogic\RegistrationLinkService;
 
 /**
  * Class Shopware_Controllers_Backend_PacklinkRegistrationRegionsController
@@ -10,14 +10,24 @@ use Packlink\Utilities\Response;
 class Shopware_Controllers_Backend_PacklinkRegistrationRegionsController extends Enlight_Controller_Action
 {
     /**
-     * Returns regions available for Packlink account registration.
+     * Returns regions available for Packlink account registration, each with its Packlink PRO registration URL.
      */
-    public function getRegionsAction()
+    public function getRegistrationLinksAction()
     {
-        Configuration::setUICountryCode($this->getLocale());
-        $controller = new RegistrationRegionsController();
+        $language = $this->getLocale();
+        Configuration::setUICountryCode($language);
 
-        $this->View()->assign('response', Response::dtoEntitiesResponse($controller->getRegions()));
+        $controller = new RegistrationRegionsController();
+        $linkService = new RegistrationLinkService();
+        $links = [];
+
+        foreach ($controller->getRegions() as $country) {
+            $link = $country->toArray();
+            $link['registrationUrl'] = $linkService->getRegistrationUrl($country->code, $language);
+            $links[] = $link;
+        }
+
+        $this->View()->assign('response', $links);
     }
 
     /**

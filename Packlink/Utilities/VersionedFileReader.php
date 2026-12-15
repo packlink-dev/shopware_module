@@ -47,6 +47,11 @@ class VersionedFileReader
      */
     private function sortFiles()
     {
+        // A migration directory without files is not in the package (git does not keep empty directories).
+        if (!is_dir($this->migrationsDirectory)) {
+            return;
+        }
+
         $files = array_diff(scandir($this->migrationsDirectory), array('.', '..'));
         if ($files) {
             $self = $this;
